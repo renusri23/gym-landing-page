@@ -1,0 +1,290 @@
+/* ===== MEMBERSHIP ===== */
+.membership {
+  background: var(--dark);
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.membership::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+/* Billing Toggle */
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-30);
+  margin-top: 8px;
+}
+
+.billing-toggle span.active {
+  color: var(--white);
+}
+
+.billing-toggle em {
+  font-style: normal;
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+.toggle-btn {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  background: var(--dark-4);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.toggle-btn.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: var(--white);
+  border-radius: 50%;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggle-btn.on .toggle-knob {
+  transform: translateX(22px);
+  background: var(--black);
+}
+
+/* Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+/* Card */
+.pricing-card {
+  background: var(--dark-2);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.pricing-card:hover {
+  background: var(--dark-3);
+}
+
+.pricing-card.featured {
+  background: var(--dark-3);
+  border-top: 3px solid var(--accent);
+}
+
+/* Featured Badge */
+.featured-badge {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--accent);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+/* Plan Header */
+.plan-header {
+  margin-bottom: 32px;
+}
+
+.plan-tagline {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-30);
+  margin-bottom: 8px;
+}
+
+.pricing-card.featured .plan-tagline {
+  color: var(--accent);
+}
+
+.plan-name {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.price-currency {
+  font-family: var(--font-condensed);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--white-60);
+  margin-top: 8px;
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  line-height: 1;
+}
+
+.pricing-card.featured .price-amount {
+  color: var(--accent);
+}
+
+.price-period {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--white-60);
+  align-self: flex-end;
+  margin-bottom: 6px;
+}
+
+.price-note {
+  font-size: 0.75rem;
+  color: var(--white-30);
+  margin-top: 4px;
+}
+
+/* Features */
+.plan-features {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--white-60);
+  line-height: 1.4;
+}
+
+.check-icon {
+  color: var(--accent);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Actions */
+.plan-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-condensed);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px;
+  border-radius: var(--radius);
+  transition: all 0.25s;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.plan-btn-accent {
+  background: var(--accent);
+  color: var(--black);
+  border: 2px solid var(--accent);
+}
+
+.plan-btn-accent:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.plan-btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--border);
+}
+
+.plan-btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.plan-trial {
+  font-size: 0.72rem;
+  color: var(--white-30);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* Note */
+.membership-note {
+  text-align: center;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--white-60);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .membership {
+    padding: 80px 0;
+  }
+
+  .pricing-card {
+    padding: 36px 24px;
+  }
+}

@@ -1,0 +1,192 @@
+/* ===== TRAINERS ===== */
+.trainers {
+  background: var(--black);
+  padding: 120px 0;
+  position: relative;
+}
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card */
+.trainer-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+.trainer-card:hover {
+  border-color: rgba(232, 255, 0, 0.25);
+  transform: translateY(-8px);
+}
+
+/* Image */
+.trainer-img-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.trainer-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trainer-card:hover .trainer-img-wrap img {
+  transform: scale(1.06);
+}
+
+.trainer-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+/* Social */
+.trainer-social {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: all 0.3s;
+}
+
+.trainer-card:hover .trainer-social {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.trainer-social a {
+  width: 36px;
+  height: 36px;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.trainer-social a:hover {
+  background: var(--accent);
+  color: var(--black);
+  border-color: var(--accent);
+}
+
+/* Experience Badge */
+.trainer-exp-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--black);
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+
+/* Info */
+.trainer-info {
+  padding: 24px;
+}
+
+.trainer-title {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.trainer-name {
+  font-family: var(--font-condensed);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.trainer-spec {
+  font-size: 0.875rem;
+  color: var(--white-60);
+  margin-bottom: 16px;
+}
+
+.trainer-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cert-tag {
+  font-family: var(--font-condensed);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-60);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .trainers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .trainers-grid .trainer-card:last-child {
+    grid-column: span 2;
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainers {
+    padding: 80px 0;
+  }
+
+  .trainers-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .trainers-grid .trainer-card:last-child {
+    grid-column: span 1;
+    max-width: 100%;
+  }
+}
